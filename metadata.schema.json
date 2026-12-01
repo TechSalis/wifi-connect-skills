@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2024-03/schema",
+  "title": "WiFi Connect Skill Metadata",
+  "description": "Schema for router/AP setup skills used in Phase 2 onboarding",
+  "type": "object",
+  "required": ["name", "vendor", "version", "router_type", "description", "commands"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable skill name"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "Hardware vendor (e.g., 'mikrotik', 'tp-link', 'ubiquiti', 'generic')"
+    },
+    "version": {
+      "type": "string",
+      "description": "Skill version (semver)"
+    },
+    "router_type": {
+      "type": "string",
+      "description": "Database router_type value (e.g., 'mikrotik', 'ubiquiti', 'tp-link', 'generic')"
+    },
+    "description": {
+      "type": "string",
+      "description": "Skill description"
+    },
+    "management_method": {
+      "type": "string",
+      "enum": ["ssh", "controller_api", "web_ui", "generic_http"],
+      "description": "How this skill manages the device"
+    },
+    "supports_ap": {
+      "type": "boolean",
+      "description": "Whether this skill can configure APs"
+    },
+    "supports_vlans": {
+      "type": "boolean",
+      "description": "Whether this skill configures VLANs"
+    },
+    "supports_captive_portal": {
+      "type": "boolean",
+      "description": "Whether this skill configures captive portal"
+    },
+    "commands": {
+      "type": "object",
+      "description": "Command groups this skill provides",
+      "properties": {
+        "discovery": { "type": "string" },
+        "pre_flight": { "type": "string" },
+        "setup_vlan": { "type": "string" },
+        "setup_ssid": { "type": "string" },
+        "setup_captive_portal": { "type": "string" },
+        "setup_firewall": { "type": "string" },
+        "deploy_agent": { "type": "string" },
+        "post_flight": { "type": "string" },
+        "troubleshoot_lockout": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "credentials_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["ssh_username", "ssh_password", "ssh_key", "controller_api_key", "controller_url", "web_ui_username", "web_ui_password"]
+      },
+      "description": "Credentials the admin must provide"
+    },
+    "config_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "type": { "type": "string", "enum": ["text", "password", "number", "boolean", "select"] },
+          "required": { "type": "boolean" },
+          "default": {},
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["name", "label", "type", "required"]
+      },
+      "description": "Configuration fields the admin fills in during setup"
+    }
+  },
+  "additionalProperties": false
+}
