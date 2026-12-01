@@ -1,0 +1,47 @@
+name: "Generic HTTP Router Setup"
+vendor: "generic"
+version: "1.0.0"
+router_type: "generic"
+description: "Configures any router with an HTTP API for WiFi Connect: client management, captive portal, and usage reporting via REST endpoints"
+management_method: "http"
+supports_ap: false
+supports_vlans: false
+supports_captive_portal: false
+
+credentials_required:
+  - api_base_url
+  - api_token
+
+config_fields:
+  - name: api_base_url
+    label: "API Base URL"
+    type: text
+    required: true
+    default: ""
+  - name: api_token
+    label: "API Token"
+    type: password
+    required: true
+    default: ""
+  - name: router_ip
+    label: "Router LAN IP Address"
+    type: text
+    required: true
+    default: "192.168.1.1"
+  - name: guest_subnet
+    label: "Guest Subnet"
+    type: text
+    required: true
+    default: "192.168.50.0/24"
+  - name: captive_portal_url
+    label: "Captive Portal URL"
+    type: text
+    required: true
+    default: "https://wifi-connect-portal-staging.pages.dev"
+
+commands:
+  discovery: "commands/discovery.yaml"
+  pre_flight: "validation/pre-flight.yaml"
+  deploy_agent: "commands/deploy-agent.yaml"
+  post_flight: "validation/post-flight.yaml"
+  troubleshoot_lockout: "troubleshooting/lockout-recovery.yaml"
